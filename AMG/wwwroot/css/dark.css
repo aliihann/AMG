@@ -1,0 +1,250 @@
+/* ===========================================
+   DARK THEME STYLES
+   =========================================== */
+
+.dark-theme {
+    /* Colors */
+    --primary: #d4a500;
+    --primary-light: #f8c93d;
+    --primary-dark: #a67c00;
+    --accent: #e6b833;
+    /* Neutral colors */
+    --background: #121212;
+    --surface: #1e1e1e;
+    --surface-variant: #2c2c2c;
+    /* Text colors */
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --text-tertiary: #6c6c6c;
+    --text-on-primary: #121212;
+    /* Border colors */
+    --border-color: #333333;
+    --divider-color: #2a2a2a;
+    /* Status colors */
+    --error: #cf6679;
+    --success: #4caf50;
+    --warning: #ff9800;
+    --info: #2196f3;
+    /* Shadows */
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --elevation-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    --button-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+    /* Theme switcher dark mode specific */
+    .dark-theme .sun-ray {
+        opacity: 0;
+    }
+
+    .dark-theme .moon {
+        opacity: 1;
+    }
+
+    /* Form elements in dark mode */
+    .dark-theme select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    /* Card and surface elements */
+    .dark-theme .featured-item,
+    .dark-theme .advantage-item,
+    .dark-theme .product-card,
+    .dark-theme .value-item,
+    .dark-theme .team-member,
+    .dark-theme .partner-logo,
+    .dark-theme .contact-card,
+    .dark-theme .form-container,
+    .dark-theme .office-card,
+    .dark-theme .auth-container {
+        background-color: var(--surface);
+        box-shadow: var(--card-shadow);
+    }
+
+    /* Buttons and interactive elements */
+    .dark-theme .btn.primary {
+        color: var(--text-on-primary);
+    }
+
+    .dark-theme .btn.secondary {
+        background-color: var(--surface-variant);
+        color: var(--text-primary);
+    }
+
+    /* Map placeholder */
+    .dark-theme .map-placeholder {
+        background-color: var(--surface);
+    }
+
+    /* Enhanced visibility for form elements */
+    .dark-theme input[type="text"],
+    .dark-theme input[type="email"],
+    .dark-theme input[type="password"],
+    .dark-theme input[type="tel"],
+    .dark-theme input[type="number"],
+    .dark-theme textarea,
+    .dark-theme select {
+        background-color: var(--surface-variant);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
+
+        .dark-theme input:focus,
+        .dark-theme textarea:focus,
+        .dark-theme select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(212, 165, 0, 0.2);
+        }
+
+        .dark-theme input::placeholder,
+        .dark-theme textarea::placeholder {
+            color: var(--text-tertiary);
+        }
+
+    /* Checkbox styling */
+    .dark-theme .checkbox-custom {
+        background-color: var(--surface-variant);
+        border-color: var(--border-color);
+    }
+
+    .dark-theme .checkbox-label input:checked ~ .checkbox-custom {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    /* Pagination */
+    .dark-theme .page {
+        background-color: var(--surface-variant);
+        color: var(--text-primary);
+    }
+
+        .dark-theme .page:hover {
+            background-color: var(--border-color);
+        }
+
+        .dark-theme .page.active {
+            background-color: var(--primary);
+            color: var(--text-on-primary);
+        }
+
+    .dark-theme .pagination-arrow {
+        background-color: var(--surface-variant);
+    }
+
+        .dark-theme .pagination-arrow:hover {
+            background-color: var(--border-color);
+        }
+
+    /* Social links */
+    .dark-theme .social-links a {
+        background-color: var(--surface-variant);
+        color: var(--text-secondary);
+    }
+
+        .dark-theme .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--text-on-primary);
+        }
+
+    /* Auth form divider */
+    .dark-theme .auth-divider::before {
+        background-color: var(--border-color);
+    }
+
+    .dark-theme .auth-divider span {
+        background-color: var(--background);
+        color: var(--text-tertiary);
+    }
+
+    /* Button social */
+    .dark-theme .btn.social {
+        background-color: var(--surface-variant);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
+
+        .dark-theme .btn.social:hover {
+            background-color: var(--border-color);
+        }
+
+    /* Slider controls */
+    .dark-theme .arrow {
+        background-color: var(--surface);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
+
+        .dark-theme .arrow:hover {
+            background-color: var(--primary);
+            color: var(--text-on-primary);
+            border-color: var(--primary);
+        }
+
+    .dark-theme .dot {
+        background-color: var(--text-tertiary);
+    }
+
+        .dark-theme .dot.active {
+            background-color: var(--primary);
+        }
+
+    /* Filter components */
+    .dark-theme .filter-wrapper {
+        background-color: var(--surface);
+    }
+
+    .dark-theme .active-filter {
+        background-color: var(--surface-variant);
+    }
+
+    /* Icon backgrounds */
+    .dark-theme .advantage-icon {
+        background-color: var(--surface-variant);
+        color: var(--primary);
+    }
+
+
+
+
+
+
+/* ===========================================
+   ENHANCED DARK THEME FOR ADMIN
+   =========================================== */
+
+.dark-theme {
+    /* Enhanced admin variables for dark theme */
+    --admin-primary: #212529;
+    --admin-primary-light: #343a40;
+    --admin-primary-hover: #2c3034;
+    --admin-secondary: #adb5bd;
+    --admin-accent: #ffc107;
+    --admin-accent-hover: #e0a800;
+    --admin-success: #198754;
+    --admin-warning: #ffc107;
+    --admin-danger: #dc3545;
+    --admin-danger-hover: #bb2d3b;
+    --admin-border: #495057;
+    --admin-light-bg: #343a40;
+    --admin-card-bg: #212529;
+    --admin-text: #f8f9fa;
+    --admin-text-muted: #adb5bd;
+    --admin-shadow: rgba(0, 0, 0, 0.2);
+}
+
+    /* Dark theme specific form enhancements */
+    .dark-theme .form-input,
+    .dark-theme .form-select,
+    .dark-theme .form-textarea {
+        background-color: var(--admin-primary-light);
+        border-color: var(--admin-border);
+        color: var(--admin-text);
+    }
+
+    .dark-theme .upload-area {
+        background-color: var(--admin-primary-light);
+    }
+
+    .dark-theme .theme-switch {
+        background-color: var(--admin-primary);
+        color: var(--admin-text);
+    }

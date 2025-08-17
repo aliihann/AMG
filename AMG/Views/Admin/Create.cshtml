@@ -1,0 +1,386 @@
+﻿@model CatalogViewModels
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление товара | Панель администратора</title>
+    <meta name="description" content="Добавление нового товара в каталог Mercedes Premium">
+    <link rel="stylesheet" href="~/css/user-dashboard.css">
+    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/account.css">
+    <link rel="stylesheet" href="~/css/admin.css">
+    <link rel="stylesheet" href="~/css/admin-enhanced.css">
+    <link id="theme-style" rel="stylesheet" href="~/css/dark.css">
+</head>
+<body class="light-theme">
+    <div class="theme-switch-wrapper">
+        <div class="theme-switch" onclick="toggleTheme()">
+            <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="sun" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" />
+                <path class="sun-ray" d="M12 1V3M12 21V23M1 12H3M21 12H23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <main>
+            <section class="admin-header">
+                <div class="container">
+                    <div class="admin-header-content">
+                        <div class="admin-breadcrumbs">
+                            <a href="admin-dashboard.html">Панель администратора</a>
+                            <span class="separator">/</span>
+                            <a href="admin-products.html">Управление товарами</a>
+                            <span class="separator">/</span>
+                            <span class="current">Добавление товара</span>
+                        </div>
+                        <h1 class="admin-title">Добавление нового товара</h1>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-content">
+                <div class="container">
+                    <div class="admin-form-container">
+                        <div class="admin-product-header">
+                            <div class="admin-product-info">
+                                <span class="product-id new-product">Новый товар</span>
+                                <span class="product-status draft">Черновик</span>
+                            </div>
+                            <div class="admin-product-actions">
+                                <button class="btn-outline preview-button" disabled>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10 12C10 13.1046 10.8954 14 12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M21 12C19.1114 14.991 15.7183 18 12 18C8.2817 18 4.88856 14.991 3 12C4.88856 9.00903 8.2817 6 12 6C15.7183 6 19.1114 9.00903 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span>Предварительный просмотр</span>
+                                </button>
+                                <button type="button" class="btn-secondary save-draft-button">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16L21 8V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M17 21V13H7V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M7 3V8H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <span>Сохранить как черновик</span>
+                                </button>
+                            </div>
+                        </div>
+
+
+
+                        <!--Добавление товара-->
+
+                        <form asp-area="" asp-action="Create" asp-controller="Admin" enctype="multipart/form-data">
+                            <div class="form-step active" data-step="1">
+                                <div class="form-step-header">
+                                    <h3>Основная информация</h3>
+                                    <p>Заполните основные данные о товаре</p>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group form-col-12">
+                                        <label for="product-name" class="required">Тип кузова</label>
+                                        <select asp-for="ModelCar" class="model-select" >
+                                            <option value="">Все модели</option>
+                                            <optgroup label="A-class">
+                                                <option value="a-class-w176">A-class W176 (2012-2018)</option>
+                                                <option value="a-class-w177">A-class W177 (2019-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="B-class">
+                                                <option value="b-class-w246">B-class W246 (2011-2018)</option>
+                                                <option value="b-class-w247">B-class W247 (2018-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="C-class">
+                                                <option value="c-class-w204">C-class W204 (2006-2014)</option>
+                                                <option value="c-class-w205">C-class W205 (2015-2021)</option>
+                                                <option value="c-class-w206">C-class W206 (2022-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="CL-class">
+                                                <option value="cl-class-w216">CL-class W216 (2006-2014)</option>
+                                            </optgroup>
+                                            <optgroup label="CLA-class">
+                                                <option value="cla-class-c117">CLA-class C117 (2013-2019)</option>
+                                                <option value="cla-class-c118">CLA-class C118 (2019-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="CLS-class">
+                                                <option value="cls-class-w218">CLS-class W218 (2010-2017)</option>
+                                                <option value="cls-class-w257">CLS-class W257 (2018-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="E-class">
+                                                <option value="e-class-c207">E-class C207 Coupe (2009-2016)</option>
+                                                <option value="e-class-c238">E-class C238 Coupe (2017-н.в.)</option>
+                                                <option value="e-class-w211">E-class W211 (2002-2009)</option>
+                                                <option value="e-class-w212">E-class W212 (2009-2016)</option>
+                                                <option value="e-class-w213">E-class W213 (2016-2021)</option>
+                                                <option value="e-class-w213-facelift">E-class W213 Facelift (2021-2024)</option>
+                                                <option value="e-class-w214">E-class W214 (2024-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="EQE-class">
+                                                <option value="eqe-class-w295">EQE-class W295 (2022-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="EQS-class">
+                                                <option value="eqs-class-v297">EQS-class V297 (2022-н.в.)</option>
+                                                <option value="eqs-class-x296">EQS-class X296 SUV (2022-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="G-class">
+                                                <option value="g-class-w463">G-class W463 (2012-2018)</option>
+                                                <option value="g-class-w463-facelift">G-class W463 Facelift (2019-н.в.)</option>
+                                                <option value="g-class-w465">G-class W465 (2024-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="GL-class">
+                                                <option value="gl-class-x164">GL-class X164 (2006-2012)</option>
+                                                <option value="gl-class-x166">GL-class X166 (2013-2015)</option>
+                                            </optgroup>
+                                            <optgroup label="GLA-class">
+                                                <option value="gla-class-x156">GLA-class X156 (2013-2020)</option>
+                                                <option value="gla-class-h247">GLA-class H247 (2020-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="GLB-class">
+                                                <option value="glb-class-x247">GLB-class X247 (2019-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="GLC-class">
+                                                <option value="glc-class-x253-c253">GLC-class X253 / Coupe C253 (2015-2019)</option>
+                                                <option value="glc-class-x253-c253-facelift">GLC-class X253 facelift / Coupe C253 facelift (2020-2023)</option>
+                                                <option value="glc-class-x254">GLC-class X254 (2022-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="GLE Coupe">
+                                                <option value="gle-coupe-c167">GLE Coupe C167 (2020-н.в.)</option>
+                                                <option value="gle-coupe-c292">GLE Coupe C292 (2015-2019)</option>
+                                            </optgroup>
+                                            <optgroup label="GLE-class">
+                                                <option value="gle-class-v167">GLE-class V167 (2020-н.в.)</option>
+                                                <option value="gle-class-w166">GLE-class W166 (2015-2019)</option>
+                                            </optgroup>
+                                            <optgroup label="GLK-class">
+                                                <option value="glk-class-x204">GLK-class X204 (2008-2015)</option>
+                                            </optgroup>
+                                            <optgroup label="GLS-class">
+                                                <option value="gls-class-x166">GLS-class X166 (2015-2019)</option>
+                                                <option value="gls-class-x167">GLS-class X167 (2020-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="M-class">
+                                                <option value="m-class-w164">M-class W164 (2005-2011)</option>
+                                                <option value="m-class-w166">M-class W166 (2011-2015)</option>
+                                            </optgroup>
+                                            <optgroup label="R-class">
+                                                <option value="r-class-w251">R-class W251 (2005-2017)</option>
+                                            </optgroup>
+                                            <optgroup label="S-class Coupe">
+                                                <option value="s-class-coupe-w217">S-class Coupe W217 (2013-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="S-class">
+                                                <option value="s-class-w221">S-class W221 (2005-2013)</option>
+                                                <option value="s-class-w222">S-class W222 (2013-2020)</option>
+                                                <option value="s-class-w223">S-class W223 (2021-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="SL-class">
+                                                <option value="sl-class-r230">SL-class R230 (2001-2011)</option>
+                                                <option value="sl-class-r231">SL-class R231 (2012-2016)</option>
+                                                <option value="sl-class-r231-facelift">SL-class R231 Facelift (2016-2020)</option>
+                                            </optgroup>
+                                            <optgroup label="SLK-class">
+                                                <option value="slk-class-w171">SLK-class W171 (2004-2011)</option>
+                                                <option value="slk-class-w172">SLK-class W172 (2011-2016)</option>
+                                            </optgroup>
+                                            <optgroup label="SLS-class">
+                                                <option value="sls-class-w197">SLS-class W197 (2010-2014)</option>
+                                            </optgroup>
+                                            <optgroup label="V-class / Vito">
+                                                <option value="v-class-w447">V-class / Vito W447 (2014-н.в.)</option>
+                                            </optgroup>
+                                            <optgroup label="X-class">
+                                                <option value="x-class-w470">X-class W470 (2017-2020)</option>
+                                            </optgroup>
+                                        </select>          
+                                        <span asp-validation-for="ModelCar" style="color:red;width: 250px; " />
+                                        <div class="input-feedback"></div>
+                                    </div>
+
+                                    <div class="form-group form-col-6">
+                                        <label for="product-sku" class="required">Артикул</label>
+                                        <input asp-for="Article" type="text" id="product-sku"  class="form-input" placeholder="Например: GRL-PAN-01" required>
+                                        <div class="input-feedback"></div>
+                                        <span asp-validation-for="Article" style="color:red;width: 250px; " />
+                                    </div>
+
+                                    <div class="form-group form-col-6">
+                                        <label for="product-category" class="required">Категория</label>
+                                        <select asp-for="Type" id="product-category" class="form-select" required>
+                                            <option value="">Выберите категорию</option>
+                                            <option value="exterior">Экстерьер</option>
+                                            <option value="interior">Интерьер</option>
+                                            <option value="wheels">Колеса и диски</option>
+                                            <option value="electronics">Электроника</option>
+                                            <option value="accessories">Аксессуары</option>
+                                        </select>
+                                        <div class="input-feedback"></div>
+                                        <span asp-validation-for="Type" style="color:red;width: 250px; " />
+                                    </div>
+
+                                    <div class="form-group form-col-4">
+                                        <label for="product-price" class="required">Цена (₽)</label>
+                                        <input asp-for="Price" type="number" id="product-price" class="form-input" placeholder="0.00" min="0" step="0.01" required>
+                                        <div class="input-feedback"></div>
+                                        <span asp-validation-for="Price" style="color:red;width: 250px; " />
+                                    </div>
+
+                                    <div class="form-group form-col-4">
+                                        <label for="product-stock" class="required">Количество на складе</label>
+                                        <input asp-for="Amount" type="number" id="product-stock" class="form-input" placeholder="0" min="0" required>
+                                        <div class="input-feedback"></div>
+                                        <span asp-validation-for="Amount" style="color:red;width: 250px; " />
+                                    </div>
+
+                                    @* <div class="form-group form-col-4">
+                                        <label for="product-status">Статус товара</label>
+                                        <select id="product-status" name="product-status" class="form-select">
+                                            <option value="draft" selected>Черновик</option>
+                                            <option value="active">Активный</option>
+                                            <option value="hidden">Скрытый</option>
+                                        </select>
+                                    </div> *@
+                                </div>
+
+
+
+
+                                <!-- Кнопка далее-->
+                                <div class="form-navigation">
+                                    <button type="button" class="btn-primary next-step">
+                                        <span>Далее</span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <div class="form-step" data-step="2">
+                                <div class="form-step-header">
+                                    <h3>Описание и характеристики</h3>
+                                    <p>Подробная информация о товаре</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="product-description" class="required">Описание товара</label>
+                                    <textarea asp-for="Description" id="product-description" class="form-textarea" rows="8" placeholder="Введите подробное описание товара..." required></textarea>
+                                    <div class="input-feedback"></div>
+                                    <span asp-validation-for="Description" style="color:red;width: 250px; " />
+                                </div>
+
+                              @*   <div class="form-group">
+                                    <label for="product-features">Характеристики товара</label>
+                                    <textarea id="product-features" name="product-features" class="form-textarea" rows="5" placeholder="- Характеристика 1&#10;- Характеристика 2&#10;- Характеристика 3"></textarea>
+                                </div> *@
+
+                                <div class="form-navigation">
+                                    <button type="button" class="btn-outline prev-step">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span>Назад</span>
+                                    </button>
+                                    <button type="button" class="btn-primary next-step">
+                                        <span>Далее</span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-step" data-step="3">
+                                <div class="form-step-header">
+                                    <h3>Изображения товара</h3>
+                                    <p>Загрузите изображения товара</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label required">Изображения товара</label>
+                                    <div class="product-images-upload">
+                                        <div class="image-upload-container primary-image">
+                                            <div class="upload-area">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M14.2839 15.9161C13.6418 16.5583 12.8673 17 12 17C11.1327 17 10.3582 16.5583 9.71615 15.9161" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                                    <path d="M9.75 9.75L12 12L14.25 9.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path d="M12 12V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                                    <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="1.5" />
+                                                </svg>
+                                                <h4>Основное изображение</h4>
+                                                <p>Перетащите файл сюда или нажмите для выбора</p>
+                                                <span class="upload-hint">PNG, JPG до 5MB</span>
+                                            </div>
+                                            <span asp-validation-for="Image" style="color:red;width: 250px; " />
+                                            <input asp-for="Image" type="file" class="file-input" accept="image/*" multiple>
+                                        </div>
+
+                                        <div class="additional-images">
+                                            <div class="image-upload-container">
+                                                <div class="upload-area">
+                                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                    <span>Добавить изображение</span>
+                                                </div>
+                                                <input type="file" class="file-input" accept="image/*">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-navigation">
+                                    <button type="button" class="btn-outline prev-step">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span>Назад</span>
+                                    </button>
+                                    <div class="submit-buttons">
+
+
+
+                                        <!-- Отправка формы -->
+                                        <button type="submit" class="btn-primary" data-action="publish">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                            <span>Опубликовать товар</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 33.33%"></div>
+                                </div>
+                                <div class="progress-steps">
+                                    <div class="progress-step active">
+                                        <div class="step-number">1</div>
+                                        <div class="step-label">Основная информация</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-label">Описание</div>
+                                    </div>
+                                    <div class="progress-step">
+                                        <div class="step-number">3</div>
+                                        <div class="step-label">Изображения</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="~/js/theme.js"></script>
+    <script src="~/js/admin-enhanced.js"></script>
+</body>
+</html>

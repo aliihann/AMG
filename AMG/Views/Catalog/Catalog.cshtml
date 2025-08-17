@@ -1,0 +1,558 @@
+﻿@using AMG.DAL.Model
+@model IEnumerable<Catalog>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог | Mercedes Accessories</title>
+    <meta name="description" content="Каталог премиальных обвесов и аксессуаров для автомобилей Mercedes. Brabus, рестайлинг и дорестайлинг.">
+    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/catalog-enhanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link id="theme-style" rel="stylesheet" href="~/css/dark.css">
+</head>
+<body class="light-theme">
+    <div class="theme-switch-wrapper">
+        <div class="theme-switch" onclick="toggleTheme()">
+            <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="sun" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" />
+                <path class="sun-ray" d="M12 1V3M12 21V23M1 12H3M21 12H23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </div>
+    </div>
+
+    <main>
+        <!-- Новая секция заголовка каталога с красивым фоном и анимацией -->
+        <section class="catalog-hero">
+            <img src="https://images.unsplash.com/photo-1583267746897-2cf415887172?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Mercedes Accessories" class="catalog-hero-bg">
+            <div class="catalog-hero-overlay"></div>
+            <div class="container">
+                <div class="catalog-hero-content">
+                    <h1 style="color: white" class="catalog-hero-title">Премиальный каталог аксессуаров</h1>
+                    <p class="catalog-hero-description">Эксклюзивные обвесы и аксессуары для вашего Mercedes-Benz от ведущих мировых производителей. Качество, инновации и стиль для истинных ценителей.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog-filter">
+            <div class="container">
+                <div class="filter-wrapper">
+                    <div class="filter-section">
+                        <h3>Модель</h3>
+                        <div class="filter-options">
+                            <select class="model-select" name="model">
+                                <option value="">Все модели</option>
+                                <optgroup label="A-class">
+                                    <option value="a-class-w176">A-class W176 (2012-2018)</option>
+                                    <option value="a-class-w177">A-class W177 (2019-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="B-class">
+                                    <option value="b-class-w246">B-class W246 (2011-2018)</option>
+                                    <option value="b-class-w247">B-class W247 (2018-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="C-class">
+                                    <option value="c-class-w204">C-class W204 (2006-2014)</option>
+                                    <option value="c-class-w205">C-class W205 (2015-2021)</option>
+                                    <option value="c-class-w206">C-class W206 (2022-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="CL-class">
+                                    <option value="cl-class-w216">CL-class W216 (2006-2014)</option>
+                                </optgroup>
+                                <optgroup label="CLA-class">
+                                    <option value="cla-class-c117">CLA-class C117 (2013-2019)</option>
+                                    <option value="cla-class-c118">CLA-class C118 (2019-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="CLS-class">
+                                    <option value="cls-class-w218">CLS-class W218 (2010-2017)</option>
+                                    <option value="cls-class-w257">CLS-class W257 (2018-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="E-class">
+                                    <option value="e-class-c207">E-class C207 Coupe (2009-2016)</option>
+                                    <option value="e-class-c238">E-class C238 Coupe (2017-н.в.)</option>
+                                    <option value="e-class-w211">E-class W211 (2002-2009)</option>
+                                    <option value="e-class-w212">E-class W212 (2009-2016)</option>
+                                    <option value="e-class-w213">E-class W213 (2016-2021)</option>
+                                    <option value="e-class-w213-facelift">E-class W213 Facelift (2021-2024)</option>
+                                    <option value="e-class-w214">E-class W214 (2024-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="EQE-class">
+                                    <option value="eqe-class-w295">EQE-class W295 (2022-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="EQS-class">
+                                    <option value="eqs-class-v297">EQS-class V297 (2022-н.в.)</option>
+                                    <option value="eqs-class-x296">EQS-class X296 SUV (2022-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="G-class">
+                                    <option value="g-class-w463">G-class W463 (2012-2018)</option>
+                                    <option value="g-class-w463-facelift">G-class W463 Facelift (2019-н.в.)</option>
+                                    <option value="g-class-w465">G-class W465 (2024-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="GL-class">
+                                    <option value="gl-class-x164">GL-class X164 (2006-2012)</option>
+                                    <option value="gl-class-x166">GL-class X166 (2013-2015)</option>
+                                </optgroup>
+                                <optgroup label="GLA-class">
+                                    <option value="gla-class-x156">GLA-class X156 (2013-2020)</option>
+                                    <option value="gla-class-h247">GLA-class H247 (2020-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="GLB-class">
+                                    <option value="glb-class-x247">GLB-class X247 (2019-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="GLC-class">
+                                    <option value="glc-class-x253-c253">GLC-class X253 / Coupe C253 (2015-2019)</option>
+                                    <option value="glc-class-x253-c253-facelift">GLC-class X253 facelift / Coupe C253 facelift (2020-2023)</option>
+                                    <option value="glc-class-x254">GLC-class X254 (2022-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="GLE Coupe">
+                                    <option value="gle-coupe-c167">GLE Coupe C167 (2020-н.в.)</option>
+                                    <option value="gle-coupe-c292">GLE Coupe C292 (2015-2019)</option>
+                                </optgroup>
+                                <optgroup label="GLE-class">
+                                    <option value="gle-class-v167">GLE-class V167 (2020-н.в.)</option>
+                                    <option value="gle-class-w166">GLE-class W166 (2015-2019)</option>
+                                </optgroup>
+                                <optgroup label="GLK-class">
+                                    <option value="glk-class-x204">GLK-class X204 (2008-2015)</option>
+                                </optgroup>
+                                <optgroup label="GLS-class">
+                                    <option value="gls-class-x166">GLS-class X166 (2015-2019)</option>
+                                    <option value="gls-class-x167">GLS-class X167 (2020-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="M-class">
+                                    <option value="m-class-w164">M-class W164 (2005-2011)</option>
+                                    <option value="m-class-w166">M-class W166 (2011-2015)</option>
+                                </optgroup>
+                                <optgroup label="R-class">
+                                    <option value="r-class-w251">R-class W251 (2005-2017)</option>
+                                </optgroup>
+                                <optgroup label="S-class Coupe">
+                                    <option value="s-class-coupe-w217">S-class Coupe W217 (2013-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="S-class">
+                                    <option value="s-class-w221">S-class W221 (2005-2013)</option>
+                                    <option value="s-class-w222">S-class W222 (2013-2020)</option>
+                                    <option value="s-class-w223">S-class W223 (2021-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="SL-class">
+                                    <option value="sl-class-r230">SL-class R230 (2001-2011)</option>
+                                    <option value="sl-class-r231">SL-class R231 (2012-2016)</option>
+                                    <option value="sl-class-r231-facelift">SL-class R231 Facelift (2016-2020)</option>
+                                </optgroup>
+                                <optgroup label="SLK-class">
+                                    <option value="slk-class-w171">SLK-class W171 (2004-2011)</option>
+                                    <option value="slk-class-w172">SLK-class W172 (2011-2016)</option>
+                                </optgroup>
+                                <optgroup label="SLS-class">
+                                    <option value="sls-class-w197">SLS-class W197 (2010-2014)</option>
+                                </optgroup>
+                                <optgroup label="V-class / Vito">
+                                    <option value="v-class-w447">V-class / Vito W447 (2014-н.в.)</option>
+                                </optgroup>
+                                <optgroup label="X-class">
+                                    <option value="x-class-w470">X-class W470 (2017-2020)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Тип</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="brabus">
+                                <span class="checkbox-custom"></span>
+                                <span>Brabus</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="amg">
+                                <span class="checkbox-custom"></span>
+                                <span>AMG</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="type" value="factory">
+                                <span class="checkbox-custom"></span>
+                                <span>Заводские</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Состояние</h3>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="condition" value="facelift">
+                                <span class="checkbox-custom"></span>
+                                <span>Рестайлинг</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="condition" value="pre-facelift">
+                                <span class="checkbox-custom"></span>
+                                <span>Дорестайлинг</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filter-section filter-price">
+                        <h3>Цена</h3>
+                        <div class="price-range">
+                            <input type="text" placeholder="От" class="price-input">
+                            <span class="price-divider">—</span>
+                            <input type="text" placeholder="До" class="price-input">
+                            <button class="btn secondary small">Применить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-active">
+                    <div class="active-filters">
+                        <span class="active-filter">G-Class <button class="remove-filter">×</button></span>
+                        <span class="active-filter">Brabus <button class="remove-filter">×</button></span>
+                    </div>
+                    <button class="clear-filters">Сбросить все</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog-grid">
+            <div class="container">
+                <div class="catalog-header-controls">
+                    <div class="catalog-count">Найдено: <span>24</span> товара</div>
+                    <div class="catalog-sort">
+                        <label for="sort">Сортировать:</label>
+                        <select id="sort" class="sort-select">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">По цене (возрастание)</option>
+                            <option value="price-desc">По цене (убывание)</option>
+                            <option value="new">Новинки</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    <!-- План  -->
+                    <!-- Catalog.cs сделал-->
+                    <!-- Проверил как отображаеться каталог с картинкой-->
+                    <!-- Надо сделать страницу добавления товара-->
+                    <!-- Надо сделать оттображение каталога -->
+                    <!-- Карточка продукта 1 с новым дизайном -->
+
+                   @*  Сделать панель управления для админа
+                    сделать ему все страницы *@
+                    
+                    @if (Model.Count() < 1)
+                    {
+                        <h4>
+                            Пусто
+                        </h4>
+                    }
+                    @if (User.IsInRole("Администратор"))
+                    {
+                        @foreach (var item in Model.ToList())
+                        {
+                            <!--Каталог с базы-->
+
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="data:image/jpeg;base64,@(Convert.ToBase64String(item.Image))" alt="Комплект обвеса Brabus для G-Class">
+                                    <div class="product-badges">
+                                        <span class="product-badge badge-premium">Premium</span>
+                                        <span class="product-badge badge-new">New</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </button>
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                                <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="product-content">
+                                    <div class="product-category">Экстерьер</div>
+                                    <h3 class="product-title">@item.ModelCar</h3>
+                                    <p class="product-description">@item.Description</p>
+                                    <div class="product-meta">
+                                        <div class="product-price">@item.Price ₽</div>
+                                        <div class="product-rating">
+                                            <div class="rating-stars">★★★★★</div>
+                                            <span class="rating-count">(24)</span>
+                                        </div>
+                                    </div>
+                                    @*  <button class="product-btn">
+                                    <svg class="product-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M20 20C20 21.1 19.1 22 18 22C16.9 22 16 21.1 16 20C16 18.9 16.9 18 18 18C19.1 18 20 18.9 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M21 5L5 5L6.5 14H19.5L21 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    В корзину
+                                </button> *@
+
+                                    <a asp-area="" asp-action="Edit" asp-controller="Admin" asp-route-id="@item.Id" class="product-btn">
+                                        <svg class="product-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M20 20C20 21.1 19.1 22 18 22C16.9 22 16 21.1 16 20C16 18.9 16.9 18 18 18C19.1 18 20 18.9 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M21 5L5 5L6.5 14H19.5L21 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        Редактировать
+                                    </a>
+
+
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.ToList())
+                        {
+
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="~/Image/Auto/Авто_1.jpg" alt="Комплект обвеса Brabus для G-Class">
+                                    <div class="product-badges">
+                                        <span class="product-badge badge-premium">Premium</span>
+                                        <span class="product-badge badge-new">New</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </button>
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                                <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="product-content">
+                                    <div class="product-category">Экстерьер</div>
+                                    <h3 class="product-title">Комплект обвеса Brabus для G-Class</h3>
+                                    <p class="product-description">Полный комплект обвеса в стиле Brabus для Mercedes G-Class W463A. Включает передний и задний бамперы, расширители арок.</p>
+                                    <div class="product-meta">
+                                        <div class="product-price">1 250 000 ₽</div>
+                                        <div class="product-rating">
+                                            <div class="rating-stars">★★★★★</div>
+                                            <span class="rating-count">(24)</span>
+                                        </div>
+                                    </div>
+                                    <button class="product-btn">
+                                        <svg class="product-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M20 20C20 21.1 19.1 22 18 22C16.9 22 16 21.1 16 20C16 18.9 16.9 18 18 18C19.1 18 20 18.9 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M21 5L5 5L6.5 14H19.5L21 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        В корзину
+                                    </button>
+                                </div>
+                            </div>
+
+
+                            <!--Каталог с базы-->
+
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="data:image/jpeg;base64,@(Convert.ToBase64String(item.Image))" alt="Комплект обвеса Brabus для G-Class">
+                                    <div class="product-badges">
+                                        <span class="product-badge badge-premium">Premium</span>
+                                        <span class="product-badge badge-new">New</span>
+                                    </div>
+                                    <div class="product-actions">
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </button>
+                                        <button class="product-action-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                                <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="product-content">
+                                    <div class="product-category">Экстерьер</div>
+                                    <h3 class="product-title">@item.ModelCar</h3>
+                                    <p class="product-description">@item.Description</p>
+                                    <div class="product-meta">
+                                        <div class="product-price">@item.Price ₽</div>
+                                        <div class="product-rating">
+                                            <div class="rating-stars">★★★★★</div>
+                                            <span class="rating-count">(24)</span>
+                                        </div>
+                                    </div>
+                                    @*  <button class="product-btn">
+                                    <svg class="product-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M20 20C20 21.1 19.1 22 18 22C16.9 22 16 21.1 16 20C16 18.9 16.9 18 18 18C19.1 18 20 18.9 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M21 5L5 5L6.5 14H19.5L21 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    В корзину
+                                </button> *@
+
+                                    <a asp-area="" asp-action="FavoriteAdd" asp-controller="Catalog" asp-route-id="@item.Id" class="product-btn">
+                                        <svg class="product-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 20C9 21.1 8.1 22 7 22C5.9 22 5 21.1 5 20C5 18.9 5.9 18 7 18C8.1 18 9 18.9 9 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M20 20C20 21.1 19.1 22 18 22C16.9 22 16 21.1 16 20C16 18.9 16.9 18 18 18C19.1 18 20 18.9 20 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M21 5L5 5L6.5 14H19.5L21 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        Добавить избранное
+                                    </a>
+
+
+                                </div>
+                            </div>
+                        }
+                    }
+                    
+                </div>
+            </div>
+        </section>
+        <div class="catalog-pagination">
+            <div class="pagination">
+                <a href="#" class="pagination-link pagination-prev" aria-label="Предыдущая страница">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <a href="#" class="pagination-link active">1</a>
+                <a href="#" class="pagination-link">2</a>
+                <a href="#" class="pagination-link">3</a>
+                <a href="#" class="pagination-link">4</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-link">10</a>
+                <a href="#" class="pagination-link pagination-next" aria-label="Следующая страница">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="~/js/theme.js"></script>
+    <script src="~/js/animations.js"></script>
+    <script>
+               // Специальные скрипты для страницы каталога
+        document.addEventListener('DOMContentLoaded', function() {
+            // Переключение вида отображения (сетка/список)
+            const viewButtons = document.querySelectorAll('.view-toggle-btn');
+            if (viewButtons.length) {
+                viewButtons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const viewType = this.getAttribute('data-view');
+                        const productsContainer = document.querySelector('.products-grid');
+
+                        // Удаляем активный класс у всех кнопок
+                        viewButtons.forEach(b => b.classList.remove('active'));
+
+                        // Добавляем активный класс текущей кнопке
+                        this.classList.add('active');
+
+                        // Изменяем вид отображения товаров
+                        if (viewType === 'list') {
+                            productsContainer.classList.add('list-view');
+                        } else {
+                            productsContainer.classList.remove('list-view');
+                        }
+                    });
+                });
+            }
+
+            // Анимация для карточек товаров при наведении
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
+
+                    const img = this.querySelector('.product-image img');
+                    if (img) {
+                        img.style.transform = 'scale(1.05)';
+                    }
+
+                    const actions = this.querySelector('.product-actions');
+                    if (actions) {
+                        actions.style.opacity = '1';
+                        actions.style.transform = 'translateX(0)';
+                    }
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.05)';
+
+                    const img = this.querySelector('.product-image img');
+                    if (img) {
+                        img.style.transform = 'scale(1)';
+                    }
+
+                    const actions = this.querySelector('.product-actions');
+                    if (actions) {
+                        actions.style.opacity = '0';
+                        actions.style.transform = 'translateX(20px)';
+                    }
+                });
+            });
+
+            // Имитация работы кнопок фильтров
+            const filterApply = document.querySelector('.filter-apply');
+            const filterReset = document.querySelector('.filter-reset');
+
+            if (filterApply) {
+                filterApply.addEventListener('click', function() {
+                    alert('Фильтры применены!');
+                });
+            }
+
+            if (filterReset) {
+                filterReset.addEventListener('click', function() {
+                    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    alert('Фильтры сброшены!');
+                });
+            }
+
+            // Стилизация и анимация выпадающего списка моделей
+            const modelSelect = document.querySelector('.model-select');
+            if (modelSelect) {
+                modelSelect.addEventListener('change', function() {
+                    const selectedValue = this.value;
+                    if (selectedValue) {
+                        const activeFilters = document.querySelector('.active-filters');
+                        activeFilters.innerHTML = `<span class="active-filter">${this.options[this.selectedIndex].text} <button class="remove-filter">×</button></span>`;
+                        // Здесь можно добавить логику для фильтрации товаров
+                    }
+                });
+
+                // Кастомная анимация при открытии (опционально, требует доработки)
+
+
+                modelSelect.addEventListener('focus', function() {
+                                this.style.borderColor = var(--gold-primary);
+                                this.style.boxShadow = '0 0 0 3px var(--gold-light)';
+                            });
+
+                            modelSelect.addEventListener('blur', function() {
+                                this.style.borderColor = var(--border-color);
+                                this.style.boxShadow = 'none';
+                            });
+                        }
+            });
+    </script>
+</body>
+</html>
+
+

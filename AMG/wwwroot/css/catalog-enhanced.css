@@ -1,0 +1,600 @@
+﻿/* Улучшенные стили для страницы каталога */
+:root {
+    --gold-primary: #d4a017;
+    --gold-light: rgba(212, 160, 23, 0.1);
+    --gold-hover: #c09015;
+    --gold-gradient: linear-gradient(135deg, #d4a017, #ffd700);
+    --animation-slow: 1.2s;
+    --animation-medium: 0.8s;
+    --animation-fast: 0.5s;
+}
+
+/* Заголовок каталога */
+.catalog-hero {
+    position: relative;
+    height: 40vh;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.catalog-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.catalog-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 0;
+}
+
+.catalog-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 var(--spacing-xl);
+    color: #fff;
+}
+
+.catalog-hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    animation: fadeInUp var(--animation-slow) ease;
+}
+
+.catalog-hero-description {
+    font-size: 1.6rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+    animation: fadeInUp var(--animation-slow) ease 0.3s forwards;
+}
+
+/* Расширенные фильтры */
+.catalog-filter {
+    margin-bottom: 50px;
+}
+
+.filter-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    background: var(--surface);
+    padding: var(--spacing-xl);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: var(--spacing-xl);
+}
+
+.filter-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+    .filter-section h3 {
+        font-size: 1.2rem;
+        margin-bottom: var(--spacing-md);
+        color: var(--text-primary);
+        position: relative;
+        display: inline-block;
+    }
+
+        .filter-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold-primary);
+        }
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .filter-option:hover {
+        color: var(--gold-primary);
+    }
+
+.checkbox-custom {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.filter-option input:checked + .checkbox-custom {
+    background-color: var(--gold-primary);
+    border-color: var(--gold-primary);
+}
+
+    .filter-option input:checked + .checkbox-custom::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+.filter-option input {
+    display: none;
+}
+
+.filter-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+    .filter-actions button {
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+.filter-apply {
+    background: var(--gold-gradient);
+    color: #000;
+    border: none;
+}
+
+    .filter-apply:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.filter-reset {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+    .filter-reset:hover {
+        border-color: var(--gold-primary);
+        color: var(--gold-primary);
+    }
+
+/* Переключатель вида каталога */
+.catalog-view-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--spacing-lg);
+}
+
+.view-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .view-toggle-btn.active {
+        background: var(--gold-primary);
+        border-color: var(--gold-primary);
+        color: #fff;
+    }
+
+    .view-toggle-btn:hover:not(.active) {
+        border-color: var(--gold-primary);
+        color: var(--gold-primary);
+    }
+
+/* Улучшенные карточки товаров */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.product-card {
+    position: relative;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+.product-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-badges {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.product-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-new {
+    background: #00a0ff;
+    color: white;
+}
+
+.badge-sale {
+    background: #ff4d4d;
+    color: white;
+}
+
+.badge-premium {
+    background: var(--gold-primary);
+    color: black;
+}
+
+.product-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.product-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .product-action-btn:hover {
+        background: var(--gold-primary);
+        color: white;
+    }
+
+.product-content {
+    padding: 20px;
+}
+
+.product-category {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.product-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.product-price {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+    .product-price .old-price {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        text-decoration: line-through;
+        margin-right: 8px;
+    }
+
+.product-rating {
+    display: flex;
+    align-items: center;
+}
+
+.rating-stars {
+    color: #ffc107;
+    margin-right: 5px;
+}
+
+.rating-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.product-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: var(--gold-gradient);
+    color: black;
+    border: none;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
+}
+
+    .product-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.product-btn-icon {
+    margin-right: 8px;
+}
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 50px 0;
+}
+
+.pagination-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+    .pagination-item.active {
+        background: var(--gold-primary);
+        color: black;
+        border-color: var(--gold-primary);
+    }
+
+    .pagination-item:hover:not(.active) {
+        border-color: var(--gold-primary);
+        color: var(--gold-primary);
+    }
+
+.pagination-prev,
+.pagination-next {
+    width: auto;
+    padding: 0 15px;
+}
+
+/* Адаптивные стили */
+@media (max-width: 992px) {
+    .catalog-hero-title {
+        font-size: 2.8rem;
+    }
+
+    .filter-wrapper {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .catalog-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .catalog-hero {
+        min-height: 300px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .catalog-hero-title {
+        font-size: 1.8rem;
+    }
+
+    .catalog-hero-description {
+        font-size: 1.2rem;
+    }
+
+    .catalog-hero {
+        min-height: 250px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination-item {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+
+/* Стили для выпадающего списка моделей */
+.model-select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: var(--surface);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.model-select:focus {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 3px var(--gold-light);
+}
+
+.model-select option,
+.model-select optgroup {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+.model-select optgroup {
+    font-weight: 600;
+    padding: 5px 10px;
+}
+
+.model-select option:hover {
+    background-color: var(--gold-light);
+}
+
+/* Кастомная стрелка для выпадающего списка */
+.model-select::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-secondary);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Убираем стандартную стрелку браузера и добавляем кастомную */
+.model-select::-ms-expand {
+    display: none;
+}
+
+/* Анимация при открытии списка */
+.model-select {
+    position: relative;
+    overflow: hidden;
+}
+
+.model-select:focus + .model-select-options,
+.model-select:active + .model-select-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Дополнительный контейнер для анимации (можно реализовать через JS) */
+.model-select-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .model-select {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .model-select {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+}

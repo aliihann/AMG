@@ -1,0 +1,102 @@
+﻿@using AMG.DAL.Model;
+@model RegistrViewMidels
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Mercedes Accessories</title>
+    <meta name="description" content="Авторизация в личном кабинете Mercedes Premium для управления заказами и персональными данными.">
+    <link rel="stylesheet" href="~/css/site.css">
+    <link id="theme-style" rel="stylesheet" href="~/css/dark.css">
+</head>
+<body class="light-theme">
+    <div class="theme-switch-wrapper">
+        <div class="theme-switch" onclick="toggleTheme()">
+            <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="sun" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" />
+                <path class="sun-ray" d="M12 1V3M12 21V23M1 12H3M21 12H23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </div>
+    </div>
+
+    <main>
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-content">
+                        <h1>Вход в личный кабинет</h1>
+                        <p>Введите ваши данные для доступа к личному кабинету</p>
+                        <form asp-action="Input" asp-controller="Account" asp-anti-forgery="true" enctype="multipart/form-data" class="auth-form">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="Введите ваш email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Пароль</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="password" name="password" placeholder="Введите ваш пароль" required>
+                                    <button type="button" class="toggle-password" aria-label="Показать пароль">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-options">
+                                <div class="remember-me">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="remember">
+                                        <span class="checkbox-custom"></span>
+                                        <span>Запомнить меня</span>
+                                    </label>
+                                </div>
+                                <div class="forgot-password">
+                                    <a href="#">Забыли пароль?</a>
+                                </div>
+                            </div>
+
+                            <input type="submit" value="Войти" class="btn primary full-width"/>
+                            
+                            <div class="auth-divider">
+                                <span>или</span>
+                            </div>
+                            <div class="social-auth">
+                                <button type="button" class="btn social google">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M17.5 12H13M13 12H8.5M13 12V17.5M13 12V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Войти через Google
+                                </button>
+                                <button type="button" class="btn social facebook">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Войти через Facebook
+                                </button>
+                            </div>
+                            <div class="auth-footer">
+                                <p>Ещё нет аккаунта? <a asp-area="" asp-action="Registr" asp-controller="Account"> Зарегистрироваться </a> </p>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="auth-image" style="background-image: url('https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                        <div class="auth-image-overlay">
+                            <div class="auth-image-content">
+                                <h2>Mercedes Premium</h2>
+                                <p>Эксклюзивные обвесы и аксессуары для вашего Mercedes-Benz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/js/theme.js"></script>
+</body>
+</html>

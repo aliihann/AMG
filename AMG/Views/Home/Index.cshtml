@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercedes Accessories | Премиальные обвесы Brabus</title>
+    <meta name="description" content="Эксклюзивные обвесы и аксессуары для автомобилей Mercedes. Brabus, рестайлинг и дорестайлинг.">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <link id="theme-style" rel="stylesheet" href="~/css/dark.css" >
+</head>
+<body class="light-theme">
+    <div class="theme-switch-wrapper">
+        <div class="theme-switch" onclick="toggleTheme()">
+            <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="sun" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" />
+                <path class="sun-ray" d="M12 1V3M12 21V23M1 12H3M21 12H23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </div>
+    </div> 
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="slider" id="hero-slider">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h1>Эксклюзивные обвесы Brabus</h1>
+                            <p>Превратите ваш Mercedes в произведение искусства</p>
+                            <a href="catalog.html" class="btn primary">Смотреть коллекцию</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h1>Рестайлинг вашего Mercedes</h1>
+                            <p>Современный облик с премиальными деталями</p>
+                            <a href="catalog.html" class="btn primary">Смотреть коллекцию</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1549399542-7e8f29e5c3a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h1>Классические обвесы</h1>
+                            <p>Для ценителей элегантности и традиций</p>
+                            <a href="catalog.html" class="btn primary">Смотреть коллекцию</a>
+                        </div>
+                        <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1622079432883-3f68ebc3d987?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')">
+                        </div>
+                    </div>
+                    <div class="slider-controls">
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="currentSlide(1)"></span>
+                            <span class="dot" onclick="currentSlide(2)"></span>
+                            <span class="dot" onclick="currentSlide(3)"></span>
+                        </div>
+                        <div class="slider-arrows">
+                            <button class="arrow prev" onclick="changeSlide(-1)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <button class="arrow next" onclick="changeSlide(1)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <div class="container">
+                <h2>Популярные категории</h2>
+                <div class="featured-grid">
+                    <a href="catalog.html" class="featured-item">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1519245642393-be32b6b54505?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                        <div class="featured-content">
+                            <h3>Brabus G-Class</h3>
+                            <p>Превосходство и мощь</p>
+                        </div>
+                    </a>
+                    <a href="catalog.html" class="featured-item">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                        <div class="featured-content">
+                            <h3>S-Class</h3>
+                            <p>Воплощение роскоши</p>
+                        </div>
+                    </a>
+                    <a href="catalog.html" class="featured-item">
+                        <div class="featured-image" style="background-image: url('https://images.unsplash.com/photo-1526996240501-5354799a1e40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80')"></div>
+                        <div class="featured-content">
+                            <h3>AMG Collection</h3>
+                            <p>Спортивный характер</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="advantages">
+            <div class="container">
+                <h2>Наши преимущества</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>Оригинальные детали</h3>
+                        <p>Все компоненты от официальных поставщиков с гарантией качества</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" />
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставка по всей России в кратчайшие сроки</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 17H4C2.89543 17 2 16.1046 2 15V5C2 3.89543 2.89543 3 4 3H20C21.1046 3 22 3.89543 22 5V15C22 16.1046 21.1046 17 20 17H19" stroke="currentColor" stroke-width="2" />
+                                <path d="M12 15V21M12 15H17V21H12M12 15H7V21H12" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <h3>Профессиональная установка</h3>
+                        <p>Услуги по установке с сохранением заводской гарантии</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Готовы преобразить свой Mercedes?</h2>
+                    <p>Запишитесь на консультацию с нашими специалистами</p>
+                    <a href="contacts.html" class="btn primary">Связаться с нами</a>
+                </div>
+            </div>
+        </section>
+    </main> 
+
+    <script src="~/js/theme.js"></script>
+    <script src="~/js/slider.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админская панель | Mercedes Premium</title>
+    <meta name="description" content="Административная панель Mercedes Premium. Управление товарами, пользователями и системой.">
+    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/account.css">
+    <link rel="stylesheet" href="~/css/user-dashboard.css">
+   @*  <link rel="stylesheet" href="~/css/admin-dashboard.css"> *@
+    <link id="theme-style" rel="stylesheet" href="~/css/dark.css">
+</head>
+<body class="light-theme">
+    <div class="theme-switch-wrapper">
+        <div class="theme-switch" onclick="toggleTheme()">
+            <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="sun" d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="currentColor" stroke-width="2" />
+                <path class="sun-ray" d="M12 1V3M12 21V23M1 12H3M21 12H23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path class="moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" />
+            </svg>
+        </div>
+    </div>
+
+    <main>
+        <section class="account-header">
+            <div class="container">
+                <h1>Административная панель</h1>
+                <p>Добро пожаловать в панель управления системой Mercedes Premium</p>
+            </div>
+        </section>
+
+        <section class="user-dashboard-section admin-dashboard-section">
+            <div class="container">
+                <div class="user-profile-header">
+                    <div class="user-profile-card admin-profile-card">
+                        <div class="user-avatar-large admin-avatar">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="user-info-large">
+                            <h2>Главный администратор</h2>
+                            <p>Super Admin</p>
+                            <div class="user-stats admin-stats">
+                                <div class="user-stat">
+                                    <span class="stat-number">1,248</span>
+                                    <span class="stat-label">Всего пользователей</span>
+                                </div>
+                                <div class="user-stat">
+                                    <span class="stat-number">356</span>
+                                    <span class="stat-label">Товаров в каталоге</span>
+                                </div>
+                                <div class="user-stat">
+                                    <span class="stat-number">2,567</span>
+                                    <span class="stat-label">Заказов обработано</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-menu-cards">
+                    <a href="admin-profile.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Профиль администратора</h3>
+                            <p>Управление профилем, безопасностью и настройками администратора</p>
+                        </div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a asp-area="" asp-action="ProductsManagment" asp-controller="Admin" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 7L10 17L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M21 16V8C21 6.89543 20.1046 6 19 6H5C3.89543 6 3 6.89543 3 8V16C3 17.1046 3.89543 18 5 18H19C20.1046 18 21 17.1046 21 16Z" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Управление товарами</h3>
+                            <p>Добавление, редактирование и удаление товаров в каталоге</p>
+                        </div>
+                        <div class="menu-card-badge">356</div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="user-management.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Управление пользователями</h3>
+                            <p>Просмотр, редактирование и управление учетными записями пользователей</p>
+                        </div>
+                        <div class="menu-card-badge">1,248</div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="analytics.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 21H6.2C5.07989 21 4.51984 21 4.09202 20.782C3.71569 20.5903 3.40973 20.2843 3.21799 19.908C3 19.4802 3 18.9201 3 17.8V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M7 14L10.5 10.5L13.5 13.5L21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 6H21V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Аналитика и отчеты</h3>
+                            <p>Статистика продаж, отчеты и аналитические данные</p>
+                        </div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="orders-management.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M15 2H9C8.44772 2 8 2.44772 8 3V5C8 5.55228 8.44772 6 9 6H15C15.5523 6 16 5.55228 16 5V3C16 2.44772 15.5523 2 15 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Управление заказами</h3>
+                            <p>Обработка заказов, изменение статусов и отслеживание доставки</p>
+                        </div>
+                        <div class="menu-card-badge">47</div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="content-management.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.5 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V7.5L14.5 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Управление контентом</h3>
+                            <p>Редактирование страниц, новостей и информационных материалов</p>
+                        </div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="settings.html" class="dashboard-menu-card">
+                        <div class="menu-card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M19.4 15C19.2669 15.3016 19.2272 15.6362 19.286 15.9606C19.3448 16.285 19.4995 16.5843 19.73 16.82L19.79 16.88C19.976 17.0657 20.1235 17.2863 20.2241 17.5291C20.3248 17.7719 20.3766 18.0322 20.3766 18.295C20.3766 18.5578 20.3248 18.8181 20.2241 19.0609C20.1235 19.3037 19.976 19.5243 19.79 19.71C19.6043 19.896 19.3837 20.0435 19.1409 20.1441C18.8981 20.2448 18.6378 20.2966 18.375 20.2966C18.1122 20.2966 17.8519 20.2448 17.6091 20.1441C17.3663 20.0435 17.1457 19.896 16.96 19.71L16.9 19.65C16.6643 19.4195 16.365 19.2648 16.0406 19.206C15.7162 19.1472 15.3816 19.1869 15.08 19.32C14.7842 19.4468 14.532 19.6572 14.3543 19.9255C14.1766 20.1938 14.0813 20.5082 14.08 20.83V21C14.08 21.5304 13.8693 22.0391 13.5142 22.4142C13.1591 22.7893 12.6504 23 12.12 23C11.5896 23 11.0809 22.7893 10.7258 22.4142C10.3707 22.0391 10.16 21.5304 10.16 21V20.91C10.1549 20.579 10.0537 20.2573 9.86944 19.9845C9.68518 19.7118 9.42532 19.5007 9.12 19.375C8.81838 19.2419 8.48374 19.2022 8.15938 19.261C7.83502 19.3198 7.53568 19.4745 7.3 19.705L7.24 19.765C7.05429 19.951 6.83368 20.0985 6.59088 20.1991C6.34808 20.2998 6.08783 20.3516 5.825 20.3516C5.56217 20.3516 5.30192 20.2998 5.05912 20.1991C4.81632 20.0985 4.59571 19.951 4.41 19.765C4.22405 19.5793 4.07653 19.3587 3.97588 19.1159C3.87523 18.8731 3.82343 18.6128 3.82343 18.35C3.82343 18.0872 3.87523 17.8269 3.97588 17.5841C4.07653 17.3413 4.22405 17.1207 4.41 16.935L4.47 16.875C4.70052 16.6393 4.85523 16.34 4.914 16.0156C4.97277 15.6912 4.93309 15.3566 4.8 15.055C4.67324 14.7592 4.46276 14.507 4.19447 14.3293C3.92618 14.1516 3.61179 14.0563 3.29 14.055H3.2C2.66957 14.055 2.16086 13.8443 1.78579 13.4892C1.41071 13.1341 1.2 12.6254 1.2 12.095C1.2 11.5646 1.41071 11.0559 1.78579 10.7008C2.16086 10.3457 2.66957 10.135 3.2 10.135H3.29C3.61179 10.1337 3.92618 10.0384 4.19447 9.86069C4.46276 9.68297 4.67324 9.43078 4.8 9.135C4.93309 8.83338 4.97277 8.49874 4.914 8.17438C4.85523 7.85002 4.70052 7.55068 4.47 7.315L4.41 7.255C4.22405 7.06929 4.07653 6.84868 3.97588 6.60588C3.87523 6.36308 3.82343 6.10283 3.82343 5.84C3.82343 5.57717 3.87523 5.31692 3.97588 5.07412C4.07653 4.83132 4.22405 4.61071 4.41 4.425C4.59571 4.23905 4.81632 4.09153 5.05912 3.99088C5.30192 3.89023 5.56217 3.83843 5.825 3.83843C6.08783 3.83843 6.34808 3.89023 6.59088 3.99088C6.83368 4.09153 7.05429 4.23905 7.24 4.425L7.3 4.485C7.53568 4.71552 7.83502 4.87023 8.15938 4.929C8.48374 4.98777 8.81838 4.94809 9.12 4.815H9.2C9.49583 4.68824 9.74802 4.47776 9.92574 4.20947C10.1035 3.94118 10.1987 3.62679 10.2 3.305V3.2C10.2 2.66957 10.4107 2.16086 10.7658 1.78579C11.1209 1.41071 11.6296 1.2 12.16 1.2C12.6904 1.2 13.1991 1.41071 13.5542 1.78579C13.9093 2.16086 14.12 2.66957 14.12 3.2V3.29C14.1213 3.61179 14.2165 3.92618 14.3943 4.19447C14.572 4.46276 14.8242 4.67324 15.12 4.8C15.4216 4.93309 15.7563 4.97277 16.0806 4.914C16.405 4.85523 16.7043 4.70052 16.94 4.47L17 4.41C17.1857 4.22405 17.4063 4.07653 17.6491 3.97588C17.8919 3.87523 18.1522 3.82343 18.415 3.82343C18.6778 3.82343 18.9381 3.87523 19.1809 3.97588C19.4237 4.07653 19.6443 4.22405 19.83 4.41C20.016 4.59571 20.1635 4.81632 20.2641 5.05912C20.3648 5.30192 20.4166 5.56217 20.4166 5.825C20.4166 6.08783 20.3648 6.34808 20.2641 6.59088C20.1635 6.83368 20.016 7.05429 19.83 7.24L19.77 7.3C19.5395 7.53568 19.3848 7.83502 19.326 8.15938C19.2672 8.48374 19.3069 8.81838 19.44 9.12V9.2C19.5668 9.49583 19.7772 9.74802 20.0455 9.92574C20.3138 10.1035 20.6282 10.1987 20.95 10.2H21.04C21.5704 10.2 22.0791 10.4107 22.4542 10.7658C22.8293 11.1209 23.04 11.6296 23.04 12.16C23.04 12.6904 22.8293 13.1991 22.4542 13.5542C22.0791 13.9093 21.5704 14.12 21.04 14.12H20.95C20.6282 14.1213 20.3138 14.2165 20.0455 14.3943C19.7772 14.572 19.5668 14.8242 19.44 15.12V15.2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="menu-card-content">
+                            <h3>Настройки системы</h3>
+                            <p>Общие настройки сайта, конфигурация и системные параметры</p>
+                        </div>
+                        <div class="menu-card-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="recent-activity admin-recent-activity">
+                    <h2>Последняя активность</h2>
+                    <div class="activity-timeline">
+                        <div class="activity-item">
+                            <div class="activity-icon order">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 4H18C19.1046 4 20 4.89543 20 6V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V6C4 4.89543 4.89543 4 6 4H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-title">Обработан заказ #2567</p>
+                                <p class="activity-time">2 минуты назад</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon profile">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-title">Зарегистрирован новый пользователь</p>
+                                <p class="activity-time">15 минут назад</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon shipping">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 7L10 17L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-title">Добавлен новый товар в каталог</p>
+                                <p class="activity-time">1 час назад</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-title">Модерация отзыва на товар</p>
+                                <p class="activity-time">3 часа назад</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/js/theme.js"></script>
+</body>
+</html>
